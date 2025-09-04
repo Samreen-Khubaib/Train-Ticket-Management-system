@@ -1,0 +1,82 @@
+/* General Styles */
+*{
+    font-family: 'Courier New', Courier, monospace;
+   
+    
+  }
+body {
+    background-color: #D2B48C; /* Matches the background color */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #6F4713; /* Dark brown text color */
+}
+
+/* Card Styling for Login Form */
+.card {
+    background: #FFF8E7; /* Light cream color */
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    border: 1px solid #6F4713; /* Dark brown border */
+}
+
+.card h2 {
+    color: #6F4713; /* Dark brown heading */
+    margin-bottom: 15px;
+}
+
+/* Form Styles */
+form {
+    margin-top: 10px;
+}
+
+form .form-label {
+    color: #6F4713; /* Matches text color */
+    font-weight: bold;
+}
+
+form .form-control {
+    background-color: #F5E1C9; /* Light tan for inputs */
+    border: 1px solid #6F4713; /* Matching border color */
+    color: #6F4713;
+}
+
+form .form-control:focus {
+    border-color: #6F4713;
+    box-shadow: 0 0 5px rgba(111, 71, 19, 0.5);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #6F4713; /* Dark brown button */
+    border: none;
+    color: #FFF;
+}
+
+.btn-primary:hover {
+    background-color: #553D15; /* Slightly darker shade on hover */
+}
+
+.btn-primary:focus {
+    box-shadow: 0 0 5px rgba(85, 61, 21, 0.5);
+}
+
+/* Links */
+a {
+    color: #6F4713;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #553D15; /* Darker brown on hover */
+}
+
+/* Footer */
+.footer {
+    background-color: #6F4713;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 10px 0;
+    margin-top: 20px;
+    font-size: 0.9em;
+}

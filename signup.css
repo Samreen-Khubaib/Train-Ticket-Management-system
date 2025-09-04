@@ -1,0 +1,119 @@
+/* General Styles */
+
+*{
+    font-family: 'Courier New', Courier, monospace;
+   
+    
+  }
+  
+body {
+    background-color: #D2B48C; /* Matches the background color */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #6F4713; /* Dark brown text color */
+}
+
+/* Centered Card Styling for Signup Form */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Full viewport height */
+}
+
+.card {
+    background: #FFF8E7; /* Light cream color */
+    width: 100%;
+    max-width: 400px; /* Consistent card width */
+    padding: 30px; /* Added padding for better content spacing */
+    border-radius: 12px; /* Slightly more rounded corners for modern look */
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2); /* Deeper shadow for card elevation */
+    border: 1px solid #6F4713; /* Dark brown border */
+}
+
+.card h2 {
+    color: #6F4713; /* Dark brown heading */
+    margin-bottom: 20px;
+    text-align: center; /* Center heading */
+    font-size: 2em;
+}
+
+/* Form Styles */
+form {
+    margin-top: 10px;
+}
+
+form .form-label {
+    color: #6F4713; /* Matches text color */
+    font-weight: bold;
+    font-size: 1em;
+}
+
+form .form-control {
+    background-color: #F5E1C9; /* Light tan for inputs */
+    border: 1px solid #6F4713; /* Matching border color */
+    color: #6F4713;
+    border-radius: 8px; /* Rounded inputs for a modern feel */
+    padding: 10px;
+    font-size: 1em;
+}
+
+form .form-control:focus {
+    border-color: #6F4713;
+    box-shadow: 0 0 8px rgba(111, 71, 19, 0.5); /* Softer focus shadow */
+    outline: none;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #6F4713; /* Dark brown button */
+    border: none;
+    color: #FFF;
+    padding: 10px 15px;
+    border-radius: 8px; /* Rounded button corners */
+    font-size: 1em;
+    font-weight: bold;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background-color: #553D15; /* Slightly darker shade on hover */
+}
+
+.btn-primary:focus {
+    box-shadow: 0 0 8px rgba(85, 61, 21, 0.5);
+    outline: none;
+}
+
+/* Links */
+a {
+    color: #6F4713;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #553D15; /* Darker brown on hover */
+}
+
+/* Footer */
+.footer {
+    background-color: #6F4713;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 10px 0;
+    margin-top: 20px;
+    font-size: 0.9em;
+}
+
+/* Responsive Design */
+@media (max-width: 576px) {
+    .card {
+        padding: 20px;
+    }
+
+    h2 {
+        font-size: 1.5em;
+    }
+}

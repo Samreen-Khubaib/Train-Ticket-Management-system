@@ -1,0 +1,154 @@
+body {
+    background-color: #D2B48C; /* Set background color */
+    font-family: Arial, sans-serif; /* Use Arial font */
+    margin: 0;
+    padding: 0;
+}
+
+.main {
+    padding: 20px;
+}
+
+.head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Remove bullets and align arrow with heading */
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* Table Styling for Bookings Table */
+#bookings-table {
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background: #FFF8E7;
+    border: 1px solid #6F4713;
+}
+
+#bookings-table thead {
+    background-color: #6F4713;
+    color: #FFFFFF;
+}
+
+#bookings-table th, #bookings-table td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #D8B890;
+}
+
+#bookings-table tr:nth-child(even) {
+    background-color: #F5E1C9;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+    .head h1 {
+        font-size: 1.8em;
+    }
+
+    #bookings-table th, #bookings-table td {
+        font-size: 0.9em;
+        padding: 8px;
+    }
+}
+#onel {
+    margin-right: 10px;
+}
+
+#onel a i {
+    vertical-align: middle;
+    color: #6f4713a5;
+    transition: transform 0.2s ease-in-out;
+}
+
+#onel a i:hover {
+    transform: scale(1.1);
+    color: #553D15;
+}
+
+.head h1 {
+    margin: 0;
+    color: #6F4713;
+    font-size: 2.5em;
+}
+
+/* Table Styling */
+#paymentDetails {
+    margin-top: 20px;
+    overflow-x: auto; /* Ensures responsiveness */
+}
+
+#paymentDetails table {
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background: #FFF8E7;
+    border: 1px solid #6F4713;
+}
+
+#paymentDetails thead {
+    background-color: #6F4713;
+    color: #FFFFFF;
+}
+
+#paymentDetails th, #paymentDetails td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #D8B890;
+}
+
+#paymentDetails tr:nth-child(even) {
+    background-color: #F5E1C9;
+}
+
+/* Button Styling */
+button {
+    background-color: #6F4713 !important; /* Dark brown button */
+    color: white !important;
+    border: none !important;
+    padding: 10px 20px !important;
+    font-size: 1.1em !important;
+    cursor: pointer !important;
+    border-radius: 5px !important;
+    transition: background-color 0.3s ease, transform 0.2s ease-in-out !important;
+}
+
+button:hover {
+    background-color: #553D15 !important; /* Slightly darker brown on hover */
+    transform: scale(1.05) !important; /* Slight grow effect on hover */
+}
+
+button:focus {
+    outline: none !important;
+}
+
+button:disabled {
+    background-color: #D8B890 !important;
+    cursor: not-allowed !important;
+}
+
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+    .head h1 {
+        font-size: 1.8em;
+    }
+
+    #paymentDetails th, #paymentDetails td {
+        font-size: 0.9em;
+        padding: 8px;
+    }
+
+    button {
+        font-size: 1em;
+        padding: 8px 15px;
+    }
+}

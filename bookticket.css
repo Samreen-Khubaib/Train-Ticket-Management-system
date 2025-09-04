@@ -1,0 +1,334 @@
+body {
+    background-color: #D2B48C;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+.main {
+    padding: 20px;
+}
+
+.head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Remove bullets and align arrow with heading */
+ul {
+    list-style-type: none; /* Removes bullets */
+    margin: 0;
+    padding: 0;
+    display: flex; /* Aligns items in a row */
+    align-items: center; /* Centers items vertically */
+    justify-content: center; /* Centers the content horizontally */
+}
+
+#onel {
+    margin-right: 10px; /* Adds space between arrow and heading */
+}
+
+#onel a i {
+    vertical-align: middle; /* Aligns icon with text */
+    color: #6f4713a5; /* Keeps specified color */
+    transition: transform 0.2s ease-in-out; /* Adds hover animation */
+}
+
+#onel a i:hover {
+    transform: scale(1.1);
+    color: #553D15; /* Changes color slightly on hover */
+}
+
+.head h1 {
+    margin: 0; /* Removes extra margin */
+    color: #6F4713;
+    font-size: 2.5em;
+}
+/* Scroll container with snapping */
+.table-scroll {
+    display: flex;
+    overflow-x: auto; /* Enables horizontal scrolling */
+    scroll-snap-type: x mandatory; /* Enables scroll snapping */
+    gap: 0; /* No gap between tables for smooth snapping */
+    width: 100%; /* Ensures the container spans full width */
+}
+
+.table-container {
+    scroll-snap-align: start; /* Each table snaps to the start of the container */
+    flex: 0 0 100%; /* Ensures each table takes up 100% of the container width */
+    display: flex;
+    justify-content: center; /* Center the table inside the container */
+    align-items: center;
+    padding: 20px 0; /* Add some padding for spacing */
+}
+
+/* Style for tables */
+.table-scroll table {
+    border-collapse: collapse;
+    min-width: 90%; /* Ensures a good width for readability */
+    background: #FFF8E7;
+    border: 1px solid #6F4713;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.table-scroll th, .table-scroll td {
+    text-align: center;
+    padding: 10px;
+    border: 1px solid #D8B890;
+}
+
+.table-scroll thead {
+    background-color: #6F4713;
+    color: #FFFFFF;
+}
+
+.table-scroll tbody tr:nth-child(even) {
+    background-color: #F5E1C9;
+}
+
+.table-scroll tbody tr:hover {
+    background-color: #ECD1A7;
+    cursor: pointer;
+}
+
+/* Make tables responsive */
+@media (max-width: 600px) {
+    .table-scroll table {
+        min-width: 100%;
+    }
+
+    .table-scroll th, .table-scroll td {
+        font-size: 0.8em;
+    }
+}
+
+/* Container styling for the booking form */
+.booking-form-container {
+    max-width: 1000px; /* Matches the max-width of the table */
+    margin: 20px auto; /* Centers the form */
+    padding: 20px;
+    background: #FFF8E7; /* Matches the background of the table */
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    border: 1px solid #6F4713; /* Matches the border color of the table */
+}
+
+/* Form heading */
+.booking-form-container h2 {
+    text-align: center;
+    color: #6F4713;
+    margin-bottom: 20px;
+    font-size: 1.8em; /* Slightly larger for prominence */
+}
+
+/* Form styles */
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Vertical gap between rows */
+}
+
+/* Styling form groups (inputs, labels, and dropdowns) */
+.booking-form .form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Align labels above input boxes */
+.booking-form label {
+    font-size: 1em;
+    margin-bottom: 5px;
+    color: #6F4713;
+    text-align: left; /* Align text to the left */
+    display: block; /* Ensures the label spans the full width of its container */
+    margin-left: 10%; /* Align label with the starting point of the input box (10% matches the padding used for the input width) */
+}
+
+/* Reduced input width */
+.booking-form input, .booking-form select {
+    width: 90%; /* Reduce the input width to 90% of the parent */
+    padding: 10px;
+    font-size: 1em;
+    border: 1px solid #D8B890; /* Subtle border matching theme */
+    border-radius: 5px;
+    outline: none;
+    background: #F5E1C9; /* Matches the table row background */
+    color: #6F4713; /* Text color */
+    transition: all 0.3s ease-in-out;
+    margin: 0 auto; /* Center input boxes */
+}
+
+/* Train ID dropdown smaller width */
+#trainId {
+    width: 75%; /* Make Train ID dropdown narrower */
+}
+
+/* Focus state for inputs */
+.booking-form input:focus, .booking-form select:focus {
+    border-color: #6F4713;
+    box-shadow: 0 0 5px rgba(111, 71, 19, 0.5);
+}
+
+/* Styling the button */
+.booking-form button {
+    background: #6F4713; /* Button matches the table header */
+    color: #FFF;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1em;
+    align-self: center; /* Center-align the button */
+}
+
+.booking-form button:hover {
+    background: #553D15;
+}
+
+/* Updated CSS for new layout */
+/* Group fields into rows */
+.booking-form .form-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px; /* Horizontal gap between inputs */
+}
+
+/* Style for inputs inside rows to ensure uniform width */
+.booking-form .form-row .form-group {
+    flex: 1; /* Equal width for both inputs in a row */
+}
+
+.booking-form .form-row .form-group:nth-child(2) {
+    margin-left: 15px; /* Add space between the two columns */
+}
+
+/* Styling for the Train ID dropdown */
+.form-group select {
+    width: 75%; /* Narrower dropdown for Train ID */
+    padding: 10px;
+    font-size: 1em;
+    color: #6F4713; /* Text color */
+    border: 1px solid #D8B890; /* Border matching the color scheme */
+    border-radius: 5px;
+    background-color: #F5E1C9; /* Background matching the theme */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    appearance: none; /* Remove default browser styling */
+    outline: none; /* Remove outline on focus */
+    margin: 0 auto; /* Center the dropdown */
+}
+
+/* Center align the button */
+.booking-form button {
+    align-self: center;
+}
+
+/* Modal Styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0, 0, 0, 0.5); /* Black w/ opacity */
+}
+
+.modal-content {
+    background-color: #FFF8E7; /* Same as the form container background */
+    margin: 10% auto; /* Center the modal */
+    padding: 20px;
+    border-radius: 8px;
+    width: 60%; /* Adjust width */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid #6F4713;
+}
+
+.modal h2 {
+    text-align: center;
+    color: #6F4713;
+    margin-bottom: 20px;
+}
+
+/* Close button (X) */
+.close-btn {
+    color: #6F4713;
+    font-size: 30px;
+    font-weight: bold;
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    cursor: pointer;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #553D15;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Form inside the modal */
+.modal-content .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.modal-content label {
+    color: #6F4713;
+    margin-bottom: 5px;
+}
+
+.modal-content input {
+    padding: 10px;
+    font-size: 1em;
+    border: 1px solid #D8B890;
+    border-radius: 5px;
+    outline: none;
+    background: #F5E1C9; /* Same as the table row background */
+    color: #6F4713;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.modal-content .dropdown {
+    padding: 10px;
+    font-size: 1em;
+    border: 1px solid #D8B890;
+    outline: none;
+    border-radius: 5px;
+    background: #F5E1C9; /* Same as the table row background */
+    color: #6F4713;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Focus state for inputs */
+.modal-content input:focus {
+    border-color: #6F4713;
+    box-shadow: 0 0 5px rgba(111, 71, 19, 0.5);
+}
+
+.modal-content button {
+    background: #6F4713;
+    color: #FFF;
+    cursor: pointer;
+    padding: 10px 20px;
+    font-size: 1em;
+    border-radius: 5px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.modal-content button:hover {
+    background: #553D15;
+}
+
+
+
+
+

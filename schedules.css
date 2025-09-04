@@ -1,0 +1,90 @@
+body {
+    background-color: #D2B48C;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.main {
+    padding: 20px;
+}
+
+.head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Remove bullets and align arrow with heading */
+ul {
+    list-style-type: none; /* Removes bullets */
+    margin: 0;
+    padding: 0;
+    display: flex; /* Aligns items in a row */
+    align-items: center; /* Centers items vertically */
+    justify-content: center; /* Centers the content horizontally */
+}
+
+#onel {
+    margin-right: 10px; /* Adds space between arrow and heading */
+}
+
+#onel a i {
+    vertical-align: middle; /* Aligns icon with text */
+    color: #6f4713a5; /* Keeps specified color */
+    transition: transform 0.2s ease-in-out; /* Adds hover animation */
+}
+
+#onel a i:hover {
+    transform: scale(1.1);
+    color: #553D15; /* Changes color slightly on hover */
+}
+
+.head h1 {
+    margin: 0; /* Removes extra margin */
+    color: #6F4713;
+    font-size: 2.5em;
+}
+
+/* Table Container */
+.table-container {
+    margin-top: 20px;
+    overflow-x: auto; /* Ensures responsiveness */
+}
+
+/* Table Styling */
+#data-table {
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background: #FFF8E7;
+    border: 1px solid #6F4713;
+}
+
+#data-table thead {
+    background-color: #6F4713;
+    color: #FFFFFF;
+}
+
+#data-table th, #data-table td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #D8B890;
+}
+
+#data-table tr:nth-child(even) {
+    background-color: #F5E1C9;
+}
+
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+    .head h1 {
+        font-size: 1.8em;
+    }
+
+    #data-table th, #data-table td {
+        font-size: 0.9em;
+        padding: 8px;
+    }
+}

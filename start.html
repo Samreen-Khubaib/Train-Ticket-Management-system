@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnTrack System</title>
+    
+</head>
+<style>
+    *{
+    font-family: 'Courier New', Courier, monospace;
+   
+    
+  }
+/* General Styles */
+body {
+    background-color: #D2B48C; /* Matches the background color */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #6F4713; /* Dark brown text color */
+}
+
+/* Centered Container */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: 100vh; /* Full viewport height */
+}
+
+/* Header Styling */
+.header h1 {
+    color: #6F4713;
+    font-size: 3em;
+    margin-bottom: 30px;
+}
+
+/* Cards Container */
+.card-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 900px; /* Max width for cards */
+    gap: 20px;
+}
+
+/* Card Styling */
+.card {
+    background: #FFF8E7; /* Light cream color */
+    width: 45%; /* Ensures two cards fit side by side */
+    padding: 20px;
+    border-radius: 12px; /* Slightly more rounded corners for modern look */
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2); /* Deeper shadow for card elevation */
+    border: 1px solid #6F4713; /* Dark brown border */
+    cursor: pointer; /* Indicating clickability */
+    transition: transform 0.3s ease-in-out; /* Smooth transform effect on hover */
+}
+
+.card:hover {
+    transform: scale(1.05); /* Slight zoom on hover */
+}
+
+/* Card Titles */
+.card h2 {
+    color: #6F4713; /* Dark brown heading */
+    text-align: center; /* Center heading */
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+/* Card Descriptions */
+.card p {
+    color: #6F4713;
+    text-align: center;
+    font-size: 1.1em;
+}
+
+/* Responsive Design for small screens */
+@media (max-width: 768px) {
+    .card-container {
+        flex-direction: column; /* Stack cards vertically on small screens */
+    }
+
+    .card {
+        width: 80%; /* Smaller width for cards on mobile */
+    }
+
+    .header h1 {
+        font-size: 2.5em; /* Smaller header on mobile */
+    }
+}
+
+</style>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>OnTrack System</h1>
+        </div>
+        
+        <div class="card-container">
+            <!-- Admin Side Card -->
+            <div class="card" id="admin-card">
+                <h2>Admin Side</h2>
+                <p>Click here to manage system settings, users, and data.</p>
+            </div>
+            
+            <!-- User Side Card -->
+            <div class="card" id="user-card">
+                <h2>User Side</h2>
+                <p>Click here to access your dashboard and settings.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Adding navigation functionality
+        document.getElementById('admin-card').addEventListener('click', function() {
+            window.location.href = 'login.html'; // Redirect to Admin Page
+        });
+
+        document.getElementById('user-card').addEventListener('click', function() {
+            window.location.href = 'userpage.html'; // Redirect to User Page
+        });
+    </script>
+</body>
+</html>

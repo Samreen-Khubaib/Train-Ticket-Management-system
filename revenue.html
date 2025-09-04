@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Total Revenue by Train</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #D8B890;
+      padding: 20px;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    h1 {
+      text-align: center;
+      color: #6F4713;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #6F4713;
+    }
+
+    #revenue-table {
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      background-color: #FFF8E7;
+      border: 1px solid #6F4713;
+    }
+
+    #revenue-table thead {
+      background-color: #6F4713;
+      color: white;
+    }
+
+    #revenue-table th, #revenue-table td {
+      padding: 12px;
+      text-align: center;
+      border: 1px solid #D8B890;
+    }
+
+    #revenue-table tr:nth-child(even) {
+      background-color: #F5E1C9;
+    }
+
+    #revenue-table tr:nth-child(odd) {
+      background-color: #FFF8E7;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Total Revenue by Train</h1>
+    <table id="revenue-table">
+      <thead>
+        <tr>
+          <th>Train Name</th>
+          <th>Total Revenue</th>
+        </tr>
+      </thead>
+      <tbody id="revenue-body">
+        <!-- Data will be dynamically inserted here -->
+      </tbody>
+    </table>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+  fetch('http://localhost:5500/admin/revenue-by-train')
+  .then(response => {
+    if (response.status === 304) {
+      alert('No updates available.');
+      return;
+    }
+    if (!response.ok) {
+      throw new Error('Network response was not ok');
+    }
+    return response.json();
+  })
+  .then(data => {
+    const revenueBody = document.getElementById('revenue-body');
+    if (data.length > 0) {
+      data.forEach(item => {
+        const row = document.createElement('tr');
+        const trainNameCell = document.createElement('td');
+        trainNameCell.textContent = item.train_name;
+
+        const revenueCell = document.createElement('td');
+        
+        // Debugging log to check the value of total_revenue
+        console.log("Total Revenue Raw Data:", item.total_revenue);
+
+        // Ensure total_revenue is a valid number
+        let totalRevenue = parseFloat(item.total_revenue);  // Explicit conversion to float
+        if (!isNaN(totalRevenue)) {
+          revenueCell.textContent = `${totalRevenue.toFixed(2)}`;
+        } else {
+          revenueCell.textContent = 'N/A';
+        }
+        
+        row.appendChild(trainNameCell);
+        row.appendChild(revenueCell);
+        revenueBody.appendChild(row);
+      });
+    } else {
+      const row = document.createElement('tr');
+      const cell = document.createElement('td');
+      cell.colSpan = 2;
+      cell.textContent = 'No revenue data available.';
+      row.appendChild(cell);
+      revenueBody.appendChild(row);
+    }
+  })
+  .catch(error => {
+    console.error('Error fetching revenue data:', error);
+    alert('Error fetching revenue data. Please try again later.');
+  });
+  </script>
+
+</body>
+</html>
